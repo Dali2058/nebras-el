@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<script>!function(){var t=localStorage.getItem('theme'),c=localStorage.getItem('pageColor');t&&document.documentElement.setAttribute('data-theme',t);c&&document.documentElement.setAttribute('data-color',c)}()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>nebras solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+      --main-color: #00b4d8;
+      --secondary-color: #0077b6;
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Roboto', sans-serif;
+      --hero-image: url('https://media.discordapp.net/attachments/1439554075418165339/1453044769990381569/siryugi_cyberpunk_style_animation_poster_ai_robot_work_on_busy__23927ca2-7c4f-4ae7-9d73-4807f6f3335f-768x430.png?ex=694c04e5&is=694ab365&hm=7b38c88725940a4a66583a595c4aedd60058af305e9a02aa85c0fc64e703e069&=&format=webp&quality=lossless&width=960&height=538');
+  }
+
+  [data-theme="dark"] body {
+    background-color: #000000 !important;
+    background-image: none !important;
+  }
+
+  
+
+  
+
+  .logo img {
+    filter: none;
+    transition: 0.3s ease;
+  }
+
+  .footer-logo img {
+    filter: none;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-ar);
+    background: var(--bg-color);
+    color: var(--main-color);
+    transition: background 0.3s ease;
+  }
+
+  body[dir="ltr"] {
+    font-family: var(--font-en);
+  }
+
+  header {
+    background: transparent;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+  }
+
+  .logo {
+    position: fixed;
+    top: 15px;
+    right: 30px;
+    z-index: 11;
+  }
+
+  .logo img {
+    width: 120px;
+    filter: saturate(1) brightness(0.6) hue-rotate(210deg) contrast(1.2);
+    transition: none;
+  }
+
+  .menu-btn span {
+    display: none;
+  }
+
+  [data-theme="dark"] {
+    background-color: #000000 !important;
+    background-image: none !important;
+    --text-color: #ffffff;
+    --bg-color: #000000;
+  }
+
+  [data-theme="light"] {
+    --text-color: #000000;
+    --bg-color: #ffffff;
+  }
+
+  [data-theme="dark"] p,
+  [data-theme="dark"] h1,
+  [data-theme="dark"] h2,
+  [data-theme="dark"] h3,
+  [data-theme="dark"] span,
+  [data-theme="dark"] li,
+  [data-theme="dark"] div:not(.slider-arrow):not(.settings-btn):not(.top-nav):not(.logo) {
+    color: #ffffff !important;
+  }
+
+  [data-theme="light"] p,
+  [data-theme="light"] h1,
+  [data-theme="light"] h2,
+  [data-theme="light"] h3,
+  [data-theme="light"] span,
+  [data-theme="light"] li,
+  [data-theme="light"] div:not(.slider-arrow):not(.settings-btn):not(.top-nav):not(.logo) {
+    color: #000000 !important;
+  }
+
+  [data-theme="dark"] .mobile-nav-links a {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-color: rgba(91, 127, 232, 0.3);
+  }
+
+  [data-theme="dark"] .mobile-nav-links a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white !important;
+    border-color: transparent;
+  }
+
+  [data-theme="dark"] .nav-grid-section {
+    background: #000000;
+  }
+
+  [data-theme="dark"] .settings-option span {
+    color: var(--text-color) !important;
+  }
+
+  [data-theme="dark"] .settings-option.selected span {
+    color: white !important;
+  }
+
+  [data-theme="dark"]::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 26, 26, 0.2);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .menu-btn {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--main-color);
+    order: 1;
+    padding: 5px;
+    transition: transform 0.3s ease;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    position: relative;
+  }
+
+  .menu-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--main-color);
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(31, 67, 219, 0.98) 0%, rgba(214, 164, 255, 0.98) 100%);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      padding-top: 80px;
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobile-menu-overlay.active {
+      right: 0;
+  }
+
+  .mobile-menu-overlay a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 20px 30px;
+      margin: 10px 15px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+  }
+
+  .mobile-menu-overlay a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: right 0.3s ease;
+      z-index: -1;
+  }
+
+  .mobile-menu-overlay a:hover::before {
+      right: 0;
+  }
+
+  .mobile-menu-overlay a:hover {
+      transform: translateX(-5px);
+      background: rgba(255, 255, 255, 0.15);
+  }
+
+  .mobile-menu-overlay a.active {
+      background: rgba(255, 255, 255, 0.7);
+      font-weight: 700;
+  }
+
+  .menu-close {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 35px;
+      color: white;
+      cursor: pointer;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+  }
+
+  .menu-close:hover {
+      transform: rotate(90deg) scale(1.1);
+      background: rgba(255, 255, 255, 0.7);
+  }
+
+  .settings-btn {
+    position: fixed;
+    top: 15px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(31, 67, 219, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--main-color);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.3);
+    transition: all 0.3s ease;
+    animation: rotateSettings 6s linear infinite;
+  }
+
+  .settings-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(31, 67, 219, 0.6);
+  }
+
+  @keyframes rotateSettings {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .settings-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+  }
+
+  .settings-panel {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 400px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    padding: 80px 30px 30px;
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+  }
+
+  [data-theme="dark"] .settings-panel {
+    background: rgba(26, 26, 26, 0.3);
+  }
+
+  .settings-panel.active {
+    left: 0;
+  }
+
+  .settings-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--main-color);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .settings-close:hover {
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  .settings-section {
+    margin-bottom: 35px;
+  }
+
+  .settings-section h3 {
+    color: var(--text-color);
+    font-size: 18px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--main-color);
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .settings-section h3::after {
+    content: '▼';
+    font-size: 11px;
+    transition: transform 0.3s ease;
+  }
+
+  .settings-section h3.collapsed::after {
+    transform: rotate(-90deg);
+  }
+
+  .settings-section .settings-options {
+    max-height: 500px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .settings-section .settings-options.hidden {
+    max-height: 0;
+  }
+
+  .settings-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(31, 67, 219, 0.05);
+  }
+
+  .settings-option:hover {
+    background: rgba(31, 67, 219, 0.15);
+    transform: translateX(-5px);
+  }
+
+  .settings-option.selected {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.3);
+  }
+
+  .settings-option img {
+    width: 30px;
+    height: 20px;
+    border-radius: 3px;
+  }
+
+  .settings-option span {
+    flex: 1;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--text-color);
+  }
+
+  .settings-option.selected span {
+    color: white;
+  }
+
+  .color-indicator {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+    .hero-slider {
+    position: relative;
+    width: 100%;
+    max-width: 1500px;
+    height: 500px;
+    margin: 0 auto;
+    margin-top: 80px;
+    overflow: hidden;
+    background: #000;
+    border-radius: 12px;
+  }
+
+  .hero-slider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://i.postimg.cc/Z5KK015m/siryugi-cyberpunk-style-animation-poster-ai-robot-work-on-busy-23927ca2-7c4f-4ae7-9d73-4807f6f3335f.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  .hero-slider::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to top, var(--main-color) 0%, transparent 100%);
+    opacity: 0.6;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+  }
+
+  .hero-slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 2;
+  }
+
+  .hero-slide.exit-left {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  .hero-slide-content {
+    position: relative;
+    z-index: 4;
+    padding: 20px;
+    max-width: 900px;
+  }
+
+  .hero-slide-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-nav-inside {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 8px 15px;
+    background: rgba(30, 20, 50, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    border: 1px solid rgba(31, 67, 219, 0.3);
+  }
+
+  .hero-nav-inside a {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 30px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .hero-nav-inside a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  [data-color="green"] .hero-nav-inside a:hover {
+    background: rgba(164, 37, 255, 0.15);
+  }
+
+  [data-color="red"] .hero-nav-inside a:hover {
+    background: rgba(229, 50, 45, 0.15);
+  }
+
+  .hero-nav-inside a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.4);
+  }
+
+  [data-color="green"] .hero-nav-inside a.active {
+    box-shadow: 0 4px 15px rgba(164, 37, 255, 0.4);
+  }
+
+  [data-color="red"] .hero-nav-inside a.active {
+    box-shadow: 0 4px 15px rgba(229, 50, 45, 0.4);
+  }
+
+  @media (max-width: 992px) {
+    .hero-nav-inside {
+      display: none;
+    }
+
+    .fixed-bottom-nav {
+      padding: 5px 8px;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 8px 10px;
+      font-size: 10px;
+    }
+  }
+
+  .mobile-nav-section {
+    display: block;
+    padding: 30px 15px;
+    background: var(--bg-color);
+  }
+
+  .mobile-nav-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 50%, transparent 100%);
+    margin: 0 auto;
+    width: 80%;
+    border-radius: 2px;
+  }
+
+  .mobile-nav-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 25px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .mobile-nav-links a {
+    aspect-ratio: 1 / 1;
+    padding: 15px 10px;
+    background: linear-gradient(135deg, #ffffff 0%, #fdf5ff 100%);
+    border: 1.5px solid rgba(31, 67, 219, 0.3);
+    border-radius: 18px;
+    color: var(--main-color);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(31, 67, 219, 0.08);
+  }
+
+  .mobile-nav-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(31, 67, 219, 0.15);
+    border-color: rgba(31, 67, 219, 0.5);
+  }
+
+  .mobile-nav-links a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.35);
+  }
+
+  @media (max-width: 768px) {
+    .mobile-nav-links {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 15px 10px;
+      max-width: 100%;
+    }
+
+    .mobile-nav-links a {
+      aspect-ratio: unset;
+      font-size: 12px;
+      padding: 18px 8px;
+      border-radius: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .mobile-nav-links {
+      gap: 8px;
+      padding: 15px 8px;
+    }
+
+    .mobile-nav-links a {
+      font-size: 11px;
+      padding: 16px 6px;
+      border-radius: 14px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-slider {
+      width: 100%;
+      max-width: 100%;
+      height: 280px;
+      margin-top: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .hero-slide-title {
+      font-size: 18px;
+      padding: 0 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-slider {
+      height: 220px;
+    }
+
+    .hero-slide-title {
+      font-size: 16px;
+    }
+  }
+
+  :root {
+    --hero-image: url('https://k.top4top.io/p_3627wje961.png');
+  }
+
+  
+
+  
+
+  .section-divider {
+    width: 50%;
+    margin: 80px auto 60px;
+    position: relative;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, rgba(31, 67, 219, 0.3) 50%, transparent 100%);
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 50%, var(--secondary-color) 100%);
+    animation: moveDivider 3s ease-in-out infinite;
+    border-radius: 10px;
+  }
+
+  @keyframes moveDivider {
+    0% { 
+      left: -50%; 
+      opacity: 0.5;
+    }
+    50% { 
+      left: 50%; 
+      opacity: 1;
+    }
+    100% { 
+      left: 150%; 
+      opacity: 0.5;
+    }
+  }
+
+  nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(135deg, rgba(31, 67, 219, 0.1) 0%, rgba(214, 164, 255, 0.1) 100%);
+    border: 2px solid var(--main-color);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--main-color);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.15);
+  }
+
+  nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+  }
+
+  nav a:hover::before {
+    left: 0;
+  }
+
+  nav a:hover {
+    transform: translateY(-8px) scale(1.05);
+    color: white;
+    border-color: var(--secondary-color);
+    box-shadow: 0 12px 35px rgba(31, 67, 219, 0.4);
+  }
+
+  nav a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(31, 67, 219, 0.3);
+  }
+
+  @media (max-width: 992px) {
+    .top-nav {
+      display: none !important;
+    }
+
+    .menu-btn {
+      display: flex;
+    }
+
+    header {
+      padding: 12px 15px;
+      justify-content: space-between;
+    }
+
+    .logo {
+      order: 2;
+      right: 15px;
+      top: 12px;
+    }
+
+    .logo img {
+      width: 50px;
+    }
+
+    .settings-btn {
+      width: 40px;
+      height: 40px;
+      left: 15px;
+      top: 12px;
+    }
+
+    .settings-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .top-nav {
+      gap: 3px;
+      padding: 6px 8px;
+    }
+
+    .top-nav a {
+      font-size: 10px;
+      padding: 5px 8px;
+    }
+  }
+
+  .loading-screen {
+    position: fixed;
+    top: 0 left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+
+  .loading-screen.loaded {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .loading-logo { 
+    margin-bottom: 30px;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .loading-logo img { 
+    width: 140px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+  }
+
+  .loading-percentage { 
+    font-size: 42px; 
+    font-weight: bold; 
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+
+  .loading-bar-container {
+    width: 300px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+  }
+
+  .loading-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.7) 100%);
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.1s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+
+  footer {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 30px 30px 20px;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    margin-right: auto;
+  }
+
+  .footer-logo img {
+    width: 100px;
+    filter: brightness(0) invert(1);
+  }
+
+  .footer-text {
+    text-align: center;
+    font-size: 13px;
+    flex: 1;
+  }
+
+  .footer-text p {
+    margin: 5px 0;
+    opacity: 1;
+    color: white;
+    font-family: var(--font-ar);
+  }
+
+  .footer-developer {
+    text-align: left;
+    font-size: 13px;
+    margin-left: auto;
+  }
+
+  .footer-developer p {
+    margin: 5px 0;
+    opacity: 1;
+    color: white;
+    font-family: var(--font-en);
+  }
+
+  @media (max-width: 768px) {
+    .footer-content {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer-logo, .footer-developer {
+      margin: 0;
+    }
+
+    .footer-text, .footer-developer {
+      text-align: center;
+    }
+  }
+
+  .content-section {
+    padding: 60px 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .content-section-image {
+    width: 100%;
+    max-width: 800px;
+  }
+
+  .content-section-image img {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.15);
+    transition: all 0.3s ease;
+    image-rendering: -webkit-optimize-contrast;
+    
+  }
+
+  .content-section-image:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(31, 67, 219, 0.25);
+  }
+
+  .content-section-text {
+    width: 100%;
+  }
+
+  .content-section-title {
+    font-size: 42px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 25px;
+    color: var(--main-color);
+  }
+
+  .content-section-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    opacity: 0.9;
+  }
+
+  .content-divider {
+    width: 60%;
+    margin: 60px auto;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, rgba(31, 67, 219, 0.3) 50%, transparent 100%);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .content-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 50%, var(--secondary-color) 100%);
+    animation: moveDivider 3s ease-in-out infinite;
+    border-radius: 2px;
+  }
+
+  @keyframes moveDivider {
+    0% { left: -50%; }
+    100% { left: 100%; }
+  }
+
+  @media (max-width: 768px) {
+    .content-section {
+      padding: 40px 20px;
+      gap: 20px;
+    }
+
+    .content-section-title {
+      font-size: 28px;
+    }
+
+    .content-section-text p {
+      font-size: 14px;
+    }
+
+    .content-section-image {
+      width: 100%;
+    }
+  }
+
+  .projects-section {
+    padding: 60px 0 40px 0;
+    text-align: center;
+    direction: rtl; 
+  }
+
+  .projects-section h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: var(--main-color);
+    border-bottom: none; 
+    display: inline-block;
+    padding-bottom: 5px;
+  }
+
+  .slider-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden; 
+  }
+
+  .slider-wrapper {
+    display: flex;
+    gap: 20px;
+    overflow-x: scroll; 
+    scroll-snap-type: x mandatory; 
+    padding: 20px 50px; 
+    -webkit-overflow-scrolling: touch; 
+    scrollbar-width: none; 
+    scroll-behavior: smooth; 
+  }
+
+  .slider-wrapper::-webkit-scrollbar {
+    display: none; 
+  }
+
+  .project-card {
+    flex: 0 0 280px; 
+    height: 200px;
+    scroll-snap-align: start;
+    background: var(--bg-color);
+    border: 1px solid #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .project-card img {
+    width: 100%; 
+    height: 100%;
+    object-fit: contain; 
+    display: block;
+    transition: transform 0.5s ease;
+    image-rendering: -webkit-optimize-contrast;
+    
+  }
+
+  .project-card:hover img {
+    transform: scale(1.05); 
+  }
+
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(31, 67, 219, 0.8); 
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 5;
+    transition: background 0.3s, transform 0.3s;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 50px;
+    text-align: center;
+  }
+
+  .slider-btn:hover {
+    background: var(--main-color);
+    transform: translateY(-50%) scale(1.15);
+  }
+
+  .slider-btn.prev {
+    right: 5px;
+  }
+
+  .slider-btn.next {
+    left: 5px;
+  }
+
+  .image-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+  }
+
+  .image-overlay.active {
+    display: flex;
+  }
+
+  .enlarged-image {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--main-color);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .close-btn:hover {
+    transform: scale(1.1);
+    background: var(--secondary-color);
+  }
+
+  .overlay-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(31, 67, 219, 0.8);
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 35px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .overlay-nav-btn:hover {
+    background: var(--main-color);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .overlay-nav-btn.prev-img {
+    right: 20px;
+  }
+
+  .overlay-nav-btn.next-img {
+    left: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .project-card {
+      flex: 0 0 80%; 
+    }
+  }
+
+  .fixed-bottom-nav {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    border: 1px solid rgba(31, 67, 219, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  }
+
+  .fixed-bottom-nav a {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 30px;
+    color: var(--main-color);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .fixed-bottom-nav a:hover {
+    color: var(--main-color);
+    background: rgba(31, 67, 219, 0.1);
+  }
+
+  [data-color="green"] .fixed-bottom-nav a {
+    color: var(--main-color);
+  }
+
+  [data-color="green"] .fixed-bottom-nav a:hover {
+    background: rgba(164, 37, 255, 0.15);
+  }
+
+  [data-color="red"] .fixed-bottom-nav a {
+    color: var(--main-color);
+  }
+
+  [data-color="red"] .fixed-bottom-nav a:hover {
+    background: rgba(229, 50, 45, 0.15);
+  }
+
+  .fixed-bottom-nav a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.4);
+  }
+
+  [data-color="green"] .fixed-bottom-nav a.active {
+    box-shadow: 0 4px 15px rgba(164, 37, 255, 0.4);
+  }
+
+  [data-color="red"] .fixed-bottom-nav a.active {
+    box-shadow: 0 4px 15px rgba(229, 50, 45, 0.4);
+  }
+
+  @media (max-width: 992px) {
+    .fixed-bottom-nav {
+      padding: 6px 10px;
+      bottom: 15px;
+      max-width: 95%;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 8px 12px;
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .fixed-bottom-nav {
+      padding: 5px 8px;
+      bottom: 10px;
+      gap: 2px;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 6px 8px;
+      font-size: 9px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .fixed-bottom-nav {
+      padding: 4px 6px;
+      bottom: 8px;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 5px 6px;
+      font-size: 8px;
+    }
+  }
+
+  .hero-divider {
+    width: 60%;
+    margin: 0 auto;
+    position: relative;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, rgba(31, 67, 219, 0.3) 50%, transparent 100%);
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .hero-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 50%, var(--secondary-color) 100%);
+    animation: moveDivider 3s ease-in-out infinite;
+    border-radius: 10px;
+  }
+
+  section img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 20px auto;
+  }
+
+  .slider .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .slider-btn { display: none !important; }
+
+  /* Bilingual nav labels */
+  .nav-label-ar {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: 'Cairo', sans-serif;
+  }
+  .nav-label-en {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.2;
+    opacity: 0.8;
+    font-family: 'Roboto', sans-serif;
+    direction: ltr;
+  }
+
+  /* Make nav links stack labels vertically */
+  .top-nav a,
+  .fixed-bottom-nav a,
+  .mobile-menu-overlay a {
+    flex-direction: column !important;
+    text-align: center !important;
+    line-height: 1 !important;
+  }
+  .mobile-nav-links a {
+    flex-direction: column !important;
+    text-align: center !important;
+    line-height: 1 !important;
+  }
+</style>
+</head>
+<body>
+
+<button class="settings-btn" onclick="toggleSettings()">
+  <svg viewBox="0 0 24 24">
+    <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+  </svg>
+</button>
+
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-section">
+    <h3 data-translate="light-system" onclick="toggleSection(this)">Light System</h3>
+    <div class="settings-options">
+      <div class="settings-option" onclick="setTheme('light')" id="lightOption">
+        <span data-translate="light">Light</span>
+      </div>
+      <div class="settings-option" onclick="setTheme('dark')" id="darkOption">
+        <span data-translate="dark">Dark</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3 data-translate="language" onclick="toggleSection(this)">اللغة</h3>
+    <div class="settings-options">
+      <div class="settings-option" onclick="setLanguage('ar')" id="langAr">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect fill='%23CE1126' width='900' height='200'/%3E%3Crect fill='%23FFF' y='200' width='900' height='200'/%3E%3Crect fill='%23000' y='400' width='900' height='200'/%3E%3C/svg%3E" alt="Egypt Flag">
+        <span data-translate="arabic">عربي</span>
+      </div>
+      <div class="settings-option" onclick="setLanguage('en')" id="langEn">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7410 3900'%3E%3Crect fill='%23b22234' width='7410' height='3900'/%3E%3Cpath d='M0 450h7410m0 600H0m0 600h7410m0 600H0m0 600h7410m0 600H0' stroke='%23fff' stroke-width='300'/%3E%3Crect fill='%233c3b6e' width='2964' height='2100'/%3E%3C/svg%3E" alt="USA Flag">
+        <span data-translate="english">English</span>
+      </div>
+      <div class="settings-option" onclick="setLanguage('ku')" id="langKu">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect fill='%23EE1C25' width='900' height='200'/%3E%3Crect fill='%23FFF' y='200' width='900' height='200'/%3E%3Crect fill='%2300A651' y='400' width='900' height='200'/%3E%3C/svg%3E" alt="Kurdistan Flag">
+        <span data-translate="kurdish">کوردی</span>
+      </div>
+      <div class="settings-option" onclick="setLanguage('hi')" id="langHi">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect fill='%23FF9933' width='900' height='200'/%3E%3Crect fill='%23FFF' y='200' width='900' height='200'/%3E%3Crect fill='%23138808' y='400' width='900' height='200'/%3E%3C/svg%3E" alt="India Flag">
+        <span data-translate="india">India</span>
+      </div>
+    </div>
+  </div>
+
+  
+  </div>
+</div>
+
+<header>
+  <div class="menu-btn" onclick="toggleMobileMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="logo">
+    <img src="nebras-logo.png" alt="لوجو الشركة">
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <span class="menu-close" onclick="toggleMobileMenu()">×</span>
+    <a href="index.html" data-translate="electrical"><span class="nav-label-ar" data-nav-key="electrical">كهرباء إنشاءات</span><span class="nav-label-en">Electrical</span></a>
+    <a href="decor.html" data-translate="decor"><span class="nav-label-ar" data-nav-key="decor">ديكورات</span><span class="nav-label-en">Decorations</span></a>
+    <a href="team.html" data-translate="team"><span class="nav-label-ar" data-nav-key="team">فريق العمل</span><span class="nav-label-en">Our Team</span></a>
+    <a href="sound.html" data-translate="sound"><span class="nav-label-ar" data-nav-key="sound">ساوند سيستم</span><span class="nav-label-en">Sound System</span></a>
+    <a href="power.html" class="active" data-translate="power"><span class="nav-label-ar" data-nav-key="power">كنترول</span><span class="nav-label-en">Control</span></a>
+    <a href="lightcurrent.html" data-translate="lightcurrent"><span class="nav-label-ar" data-nav-key="lightcurrent">تيار خفيف</span><span class="nav-label-en">Light Current</span></a>
+    <a href="mechanics.html" data-translate="mechanics"><span class="nav-label-ar" data-nav-key="mechanics">ميكانيكا</span><span class="nav-label-en">Mechanics</span></a>
+</div>
+
+<div class="hero-slider" id="heroSlider">
+  <div class="hero-slide active">
+    <div class="hero-slide-content">
+      <h1 class="hero-slide-title">مرحبا بك في شركة نبراس</h1>
+    </div>
+  </div>
+  <div class="hero-slide">
+    <div class="hero-slide-content">
+      <h1 class="hero-slide-title">نسعى لتقديم افضل خدماتنا من أجلكم</h1>
+    </div>
+  </div>
+  <div class="hero-slide">
+    <div class="hero-slide-content">
+      <h1 class="hero-slide-title">يمكنك الأطلاع علي اعمالنا من خلال الصفحات</h1>
+    </div>
+  </div>
+  <div class="fixed-bottom-nav">
+    <a href="index.html" data-translate="electrical"><span class="nav-label-ar" data-nav-key="electrical">كهرباء إنشاءات</span><span class="nav-label-en">Electrical</span></a>
+    <a href="lightcurrent.html" data-translate="lightcurrent"><span class="nav-label-ar" data-nav-key="lightcurrent">تيار خفيف</span><span class="nav-label-en">Light Current</span></a>
+    <a href="power.html" class="active" data-translate="power"><span class="nav-label-ar" data-nav-key="power">كنترول</span><span class="nav-label-en">Control</span></a>
+    <a href="decor.html" data-translate="decor"><span class="nav-label-ar" data-nav-key="decor">ديكورات</span><span class="nav-label-en">Decorations</span></a>
+    <a href="sound.html" data-translate="sound"><span class="nav-label-ar" data-nav-key="sound">ساوند سيستم</span><span class="nav-label-en">Sound System</span></a>
+    <a href="team.html" data-translate="team"><span class="nav-label-ar" data-nav-key="team">فريق العمل</span><span class="nav-label-en">Our Team</span></a>
+    <a href="mechanics.html" data-translate="mechanics"><span class="nav-label-ar" data-nav-key="mechanics">ميكانيكا</span><span class="nav-label-en">Mechanics</span></a>
+  </div>
+</div>
+
+<div class="hero-divider"></div>
+
+<div class="mobile-nav-section">
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-links">
+    <a href="index.html"><span class="nav-label-ar" data-nav-key="electrical">كهرباء إنشاءات</span><span class="nav-label-en">Electrical</span></a>
+    <a href="lightcurrent.html"><span class="nav-label-ar" data-nav-key="lightcurrent">تيار خفيف</span><span class="nav-label-en">Light Current</span></a>
+    <a href="power.html" class="active"><span class="nav-label-ar" data-nav-key="power">كنترول</span><span class="nav-label-en">Control</span></a>
+    <a href="decor.html"><span class="nav-label-ar" data-nav-key="decor">ديكورات</span><span class="nav-label-en">Decorations</span></a>
+    <a href="sound.html"><span class="nav-label-ar" data-nav-key="sound">ساوند سيستم</span><span class="nav-label-en">Sound System</span></a>
+    <a href="team.html"><span class="nav-label-ar" data-nav-key="team">فريق العمل</span><span class="nav-label-en">Our Team</span></a>
+    <a href="mechanics.html"><span class="nav-label-ar" data-nav-key="mechanics">ميكانيكا</span><span class="nav-label-en">Mechanics</span></a>
+  </div>
+  <div class="mobile-nav-divider"></div>
+</div>
+
+<!-- Control Section Title with Image -->
+<section class="content-section">
+  <div class="content-section-text">
+    <h2 class="content-section-title">كنترول</h2>
+    <p>نعمل في صيانه الباور كنترول والتيار المنخفض والتيار المتوسط وصيانه السويتش جير و ups كما نقوم بصيانه وتغيير انظمه الابواب الالكترونيه والسلالم المتحركه وصيانه اللوحات الكهربائيه وسرموستات الحراره وجميع انظمه الكاميرات هارد وير وسوفت وير وبعض انظمه plc والسمارت هوم والسيرفو موتور ومضخات المياه وانظمه الاطفاء وبعض المحولات الكهربائيه وانظمه الشبكات الخاصه بالواي فاي تركيب وصيانه كما نعمل ايضا على نظام السمارت تسليم موبايل ابلكيشن كما نقوم بتغيير مفاتيح الكهرباء الي ابلكيشان موبايل</p>
+  </div>
+  <div class="content-section-image">
+    <img src="https://i.postimg.cc/G9Kf9dBL/1.webp" alt="كنترول">
+  </div>
+</section>
+
+<div class="content-divider"></div>
+
+<!-- Power Control Section -->
+<section class="projects-section">
+  <h2>Power Control</h2>
+  <p style="font-size: 16px; max-width: 800px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">Low voltage _ Medium voltage Phase sequence relay Circuit Breakers Under and over voltage relay Overload relay _ Thermistor relay Short Circuit _ PTC relay Earth leakage Circuit Breaker _ DDR _ EDF</p>
+  <div class="slider-container">
+    <div class="slider-wrapper" id="powerControlSlider">
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/tR8V5zPj/1752028079730.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCdSJJW1/542e01df00c3ff13.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RhZGLLnM/cb1060e27623fef1.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCdSJJW3/d3f116b8129e871d.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/B6gMFVt0/f0642d702a693327.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/MTDdBFH4/f89d7d33a9d3c70f.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/vBz3nNTP/fbb2bd7a998a6d0c.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/FRDvsmtP/231444.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/nrWtBkhR/83c2f8ee-fa19-4080-a568-48ba805805d1.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/sxLR7cgn/9bf6e88d-60e5-4db9-b1e1-05cf19254c2f.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/1XdZwH3c/a2dbb4d1-4178-472d-aa9b-90da30755f37.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/KjWyBN8L/e19d2a5e-918a-47a3-8001-6096816964d9.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/4yygYMsc/FB-IMG-1751528072713.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/brrhZMpZ/FB-IMG-1751528080749.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/tJJjsfp1/FB-IMG-1751528165145.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/XvK3mdQH/yw.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/rmQTFc6B/aywa.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/hjpnPgF5/thbsh.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Xv64sQcR/ththth.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/KzJbvFXW/r-a.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/PJJjCcTq/sy.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/2yyD1Jr8/sh.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/YSNkZYby/shs.jpg" alt="Power Control">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/gj7P8D20/fl.jpg" alt="Power Control">
+      </div>
+    </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Control Devices Section -->
+<section class="projects-section">
+  <h2>Control Devices</h2>
+  <p style="font-size: 16px; max-width: 800px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">Speed Sensor _ Thermo cable _ Pt 100 _ Magnetic switch Pepper _ Limit switch (And so on)</p>
+  <div class="slider-container">
+    <div class="slider-wrapper" id="controlDevicesSlider">
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/13fLzNdg/1294c2fa6cfc614e.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/P5PBq87C/1765454569980.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/CxzWKf25/4490bd3c714a909c.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/qvz97CF7/5789a6d418ec7f0c.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/y8t238q7/8a3bba1aec6825c5.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/rw37Rw6y/ca6e741fba9adccd.webp" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/bYRXVPbz/f.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/cLrVJ8zZ/FB-IMG-1765454430342.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/CxzWKf20/FB-IMG-1765454451488.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RZNj0nYB/FB-IMG-1765454457512.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/x1cWdbZS/FB-IMG-1765454465115.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/bwsKv25f/FB-IMG-1765454477366.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/2SVP5BKs/FB-IMG-1765454483109.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/nhC6LQP6/FB-IMG-1765454487334.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/t4YLgVM8/FB-IMG-1765454495946.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/4xmr3hSS/FB-IMG-1765454503664.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/DyC9FcB6/FB-IMG-1765454508044.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/02tTxCcH/FB-IMG-1765454512699.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/qMBP9FXy/FB-IMG-1765454519079.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/28jsPtF3/FB-IMG-1765454524898.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/NGxhCtXV/gnh.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/hPCkg0pz/IM3G.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/dtWbv94g/IMG.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Pr6ghM27/IMG-jpg2.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/prCgmQvg/IMG-jpgb.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/dQ9MNFds/IMG-jpgk.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCmRFgsN/IMG-jpgm.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/6qtk6jkL/IMG-jpgmj.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/3N1Pkj70/IMG-jpgv.jpg" alt="Control Devices">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/J0x9s3mm/IMG-jpgx.jpg" alt="Control Devices">
+      </div>
+    </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- UPS Section -->
+<section class="projects-section">
+  <h2>UPS</h2>
+  <p style="font-size: 16px; max-width: 800px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">Uninterruptible power supply Passive standby _ Off-line Line interactive _ On-line Double Conversion _ Rectifier _ Charger Inverter _ Static switch</p>
+  <div class="slider-container">
+    <div class="slider-wrapper" id="upsSlider">
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/YjcmmF3c/49a5e56d4a8f9a3f.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/YjcmmFxy/85e3f91e5b52853d.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/F1tJJSZX/8abc6252929ccc65.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/K4XggT5H/c235e81819b607d1.webp" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/MXkjjBY9/e6c3c7bb22b74a68.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/dDMTTC94/fb8d8c9a6263ecbc.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/WtRJJZ7m/fba5e1a82d6b9bff.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/dQ9MNFds/IMG-jpgk.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Gh8NxHW6/1111111111.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/mZ6J9Q5C/21sw.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/MKM4mvCF/222222214.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/CM6X8jQG/4tw.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/wxbZNhGs/adc.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RCbytcDt/dxv.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/hPzw1fk6/htd.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/HnKNCgy5/jg.png" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Rh8YzBHh/vxf.jpg" alt="UPS">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/5yGrMVCS/w3ts.png" alt="UPS">
+      </div>
+    </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Switch Gear Section -->
+<section class="projects-section">
+  <h2>Switch Gear</h2>
+  <p style="font-size: 16px; max-width: 800px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">Low voltage _ High voltage<br>HV _ MV _ LV</p>
+  <div class="slider-container">
+    <div class="slider-wrapper" id="switchGearSlider">
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCdSJJW1/542e01df00c3ff13.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/CMccLXWw/7b9c16b0a58a8a41.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCYm4KpQ/c146592342565541.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RhZGLLnM/cb1060e27623fef1.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCdSJJW3/d3f116b8129e871d.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/B6gMFVt0/f0642d702a693327.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/1X3MrrNR/f14bf5fa156f171f.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/MTDdBFH4/f89d7d33a9d3c70f.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/vBz3nNTP/fbb2bd7a998a6d0c.jpg" alt="Switch Gear">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/gJdgnWzs/IMG-jpgthlqy.jpg" alt="Switch Gear">
+      </div>
+    </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PLC Section -->
+<section class="projects-section">
+  <h2>PLC</h2>
+  <p style="font-size: 16px; max-width: 800px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">_ Editing _ Procontic _ Modicon _ ABB _ Siemens _ Schneider Sequential Flow _ Function block Diagrams _ Structured text _ Ladder logic _ Instruction lists - Charts S71200 _ S7300 _ S7400</p>
+  <div class="slider-container">
+    <div class="slider-wrapper" id="plcSlider">
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/VLM0Hb93/1752027987407.jpg" data-index="0" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Qx5KnWgz/1752027996399.jpg" data-index="1" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/tR8V5zPj/1752028079730.jpg" data-index="2" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/KvL3sgrg/1eca2826739a0ad8.webp" data-index="3" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/nc79wQYm/2b3b09df8a4c23c7.webp" data-index="4" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/jdNnkJQ0/46ef6b8a98e92ee5.jpg" data-index="5" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/fTXSg07G/91.jpg" data-index="6" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/m2M16FNb/9e0f4d1430989e81.webp" data-index="7" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/WpxJn7rL/a2603fd4e30ac6a6.jpg" data-index="8" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Dys4YbQD/cd3bf9316d7f3cd3.webp" data-index="9" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Y2Tm3xFD/f7ba390ded1a87eb.webp" data-index="10" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/28vLXBFN/IMG-jpgllls.jpg" data-index="11" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/K4XFMjRk/plc-fatek.webp" data-index="12" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/y62SPTRv/Screenshot-pngbth.png" data-index="13" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/44Y9V0YY/Screenshot-pnglshsl.png" data-index="14" data-slider="3">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Vv0mvnLv/sterowniki-plc-848x424.webp" data-index="15" data-slider="3">
+      </div>
+    </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Elevators Section -->
+<section class="projects-section">
+  <h2>Elevators</h2>
+  <p style="font-size: 16px; max-width: 800px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">Elevator Control _ Programming _ Editing _ Modification VVVF _ Drives _ PLC Control Schindler _ Otis _ KONE _ Mitsubishi _ Thyssen Passenger _ Freight _ Hospital Elevators Safety Circuits _ Emergency _ Fire Mode</p>
+  <div class="slider-container">
+    <div class="slider-wrapper" id="elevatorsSlider">
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/SQPPvKsL/084c63d01ac92e98.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/WpyyH437/0c92cbaa58940a4f.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RCYYD0Fw/1765371527556.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/ZnXDBw2R/1765371531846.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/br4FDmWZ/1765371541082.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/KjCsk0wj/1765371543886.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/XqtDGsmv/1765371546571.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCvn9fwN/1765371549970.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/6qF12MgB/1765371664739.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/4yjF7Wqs/1765371670771.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Rh2b6gy9/1765371685759.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/1XbYnv2S/1765371690746.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/x8BFJ6h2/1765371694514.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/4yjF7WqT/1765371697612.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/ZnXDBw2z/1765371700868.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/j2BkwMm0/1765371704041.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/3Nzb4t6P/1765371709689.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/tJ8mZBw0/1765371712795.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/KjCsk0VC/1765371728311.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/tJ8mZBfc/1765371733743.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/3Nzb4t6c/1765371738348.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/cCP5gFj5/1765371745185.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/FzwndTqq/1765371747279.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/KcWWHYzr/4b39d917e9c4a31d.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/wxrrGBvQ/63fd0530c754af68.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/nVWWPLzB/872ee367077d5dea.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/jq11Fj5z/9986b2eae8666499.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/sxb0QT86/aa8d40385f97fe36.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QCmRFgsN/IMG-jpgm.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/3N1Pkj70/IMG-jpgv.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/sgJzdMwN/cdsc.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/zDLqbXGp/ceae.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/bvq5QLHs/ctetr.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/bJBFfPXN/ees.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Ssvtb40q/ewqeqw.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/wvGbYzKd/gcb.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Vv0ZYh1H/hfy.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/FHvvBygB/ht.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/g0kWYG7s/IMG-jpgecwa.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/fb2hy6nM/IMG-jpgfff.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/DmVjmcyg/jtdd.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/XvxzxFQG/ndyt.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/DwchkSxW/oyi.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/KzHshbXg/pij.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RC3v6VZt/revt.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/nLcJHnWk/rhs.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/t4Qwg9sV/ukc-uk.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/Y24tGqCD/uuuk.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/8Cw0wWtr/vrst.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/vmHsQGK8/vw.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/QdqDGF04/xw.jpg" alt="Elevators">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/FHxv5YTR/yb.jpg" alt="Elevators">
+      </div>
+    </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Naturesta of work Section -->
+<section class="projects-section">
+  <h2>Naturesta of work</h2>
+  <p style="font-size: 16px; max-width: 800px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">Brief over view read all the control diagrams. Draw any required diagram drawing control circuits I have read all the electrical plans of the construction. Control panel assembly Maintenance of all faults Handling the control devices All low current devices Servo motor Electrical Transformers All types of cameras Fire system Smart Home Mobile app delivery pulling Cables _ Fiber optic fire</p>
+  <div class="slider-container">
+    <div class="slider-wrapper" id="naturestaSlider">
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/bY0TQNnN/063d4bcb9d4d5742.png" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/MHYmxdwr/08135f320e272b0f.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/nVKkvcmh/09cd542feebf1677.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RhTL9XmD/2927c42058500405.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/90BYVJ2b/3270351c16228a1a.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/FzxVmDvD/327624cd146bdf80.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/wx5VhTNJ/3a60eb115a1c7331.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/dQRB8tC4/3c6c98e0c0e4e8ee.webp" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/8cbmDtG2/425d7ff767590c38.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/d39jv4FW/45048b4ff6d9106b.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/MHYmxdwm/792681250fa85f46.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/fyvfZBsp/990a91ae8f1c8ff4.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/sfPcpDW2/9dc845c867060a8d.webp" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/bY0TQNnq/9e4aaf51216a87c0.png" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/SRGfqD47/a9e7ec43b91d9c9a.png" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/VvFW1Dwj/b55578d9c878f4e7.png" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/RhTL9Xmf/c38b653af2326a0a.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/zvkF50NC/c96151f193bb2f9a.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/fyvfZBs0/ce9e4274111754f5.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/PJMQh2Hp/d6d8a743d5f7981b.jpg" alt="Naturesta of work">
+      </div>
+      <div class="project-card" onclick="openImage(this)">
+        <img src="https://i.postimg.cc/rsTNv7B1/dde81ed6660c00b1.jpg" alt="Naturesta of work">
+      </div>
+    </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Image Overlay -->
+<div class="image-overlay" id="imageOverlay" onclick="closeImage(event)">
+  <button class="close-btn" onclick="closeImage(event)">×</button>
+  <button class="overlay-nav-btn prev-img" onclick="navigateImage(-1, event)">→</button>
+  <img class="enlarged-image" id="enlargedImage" src="" alt="صورة مكبرة">
+  <button class="overlay-nav-btn next-img" onclick="navigateImage(1, event)">←</button>
+</div>
+
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="nebras-logo.png" alt="لوجو الشركة">
+    </div>
+    <div class="footer-text">
+      <p>© <span data-translate="copyright">جميع الحقوق محفوظة</span></p>
+      <p data-translate="company-name">nebras solution</p>
+    </div>
+    <div class="footer-developer">
+      <p>© Developed by Eyad Mohamed</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  ar: {
+    'home': 'الرئيسية',
+    'electrical': 'كهرباء إنشاءات',
+    'decor': 'ديكورات',
+    'team': 'فريق العمل',
+    'sound': 'ساوند سيستم',
+    'power': 'باور كنترول',
+    'mechanics': 'ميكانيكا',
+    'contact': 'تواصل معنا',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'اللغة',
+    'arabic': 'عربي',
+    'english': 'English',
+    'kurdish': 'کوردی',
+    'india': 'India',
+    'color-page': 'لون الصفحة',
+    'purple': 'أزرق',
+    'green': 'بنفسجي',
+    'red': 'أحمر',
+    'copyright': 'جميع الحقوق محفوظة',
+    'company-name': 'nebras solution'
+  },
+  en: {
+    'home': 'Home',
+    'electrical': 'Electrical Construction',
+    'decor': 'Decorations',
+    'team': 'Our Team',
+    'sound': 'Sound System',
+    'power': 'Power Control',
+    'lightcurrent': 'Light Current',
+    'mechanics': 'Mechanics',
+    'contact': 'Contact Us',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'Language',
+    'arabic': 'Arabic',
+    'english': 'English',
+    'kurdish': 'Kurdish',
+    'india': 'India',
+    'color-page': 'Page Color',
+    'purple': 'Blue',
+    'green': 'Purple',
+    'red': 'Red',
+    'copyright': 'All Rights Reserved',
+    'company-name': 'nebras solution'
+  },
+  ku: {
+    'home': 'ماڵەوە',
+    'electrical': 'کارەبای بیناسازی',
+    'decor': 'ڕازاندنەوە',
+    'team': 'تیمی کار',
+    'sound': 'سیستمی دەنگ',
+    'power': 'کۆنترۆڵی وزە',
+    'lightcurrent': 'کارەبای سووک',
+    'mechanics': 'مێکانیک',
+    'contact': 'پەیوەندی',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'زمان',
+    'arabic': 'عەرەبی',
+    'english': 'ئینگلیزی',
+    'kurdish': 'کوردی',
+    'india': 'هیندی',
+    'color-page': 'ڕەنگی پەڕە',
+    'purple': 'شین',
+    'green': 'مۆر',
+    'red': 'سوور',
+    'copyright': 'هەموو مافەکان پارێزراون',
+    'company-name': 'nebras solution'
+  },
+  hi: {
+    'home': 'होम',
+    'electrical': 'विद्युत निर्माण',
+    'decor': 'सजावट',
+    'team': 'हमारी टीम',
+    'sound': 'साउंड सिस्टम',
+    'power': 'पावर कंट्रोल',
+    'lightcurrent': 'लाइट करंट',
+    'mechanics': 'मैकेनिक्स',
+    'contact': 'हमसे संपर्क करें',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'भाषा',
+    'arabic': 'अरबी',
+    'english': 'अंग्रेज़ी',
+    'kurdish': 'कुर्दिश',
+    'india': 'India',
+    'color-page': 'पेज का रंग',
+    'purple': 'नीला',
+    'green': 'बैंगनी',
+    'red': 'लाल',
+    'copyright': 'सर्वाधिकार सुरक्षित',
+    'company-name': 'nebras solution'
+  }
+};
+
+function setLanguage(lang) {
+  localStorage.setItem('language', lang);
+  document.documentElement.lang = lang;
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+  } else {
+    document.documentElement.dir = 'ltr';
+  }
+
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  // Update bilingual nav labels (top line changes with language)
+  document.querySelectorAll('.nav-label-ar').forEach(el => {
+    const key = el.getAttribute('data-nav-key');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  document.querySelectorAll('.settings-option').forEach(opt => opt.classList.remove('selected'));
+  const langMap = { 'ar': 'Ar', 'en': 'En', 'ku': 'Ku', 'hi': 'Hi' };
+  const langId = 'lang' + langMap[lang];
+  if (document.getElementById(langId)) {
+    document.getElementById(langId).classList.add('selected');
+  }
+}
+
+function setTheme(theme) {
+  localStorage.setItem('theme', theme);
+  document.documentElement.setAttribute('data-theme', theme);
+
+  document.querySelectorAll('#lightOption, #darkOption').forEach(opt => opt.classList.remove('selected'));
+  document.getElementById(theme + 'Option').classList.add('selected');
+}
+
+function setColor(color) {
+  localStorage.setItem('pageColor', color);
+  document.documentElement.setAttribute('data-color', color);
+
+  document.querySelectorAll('#purpleOption, #greenOption, #redOption').forEach(opt => opt.classList.remove('selected'));
+  const colorId = color + 'Option';
+  if (document.getElementById(colorId)) {
+    document.getElementById(colorId).classList.add('selected');
+  }
+}
+
+function toggleSettings() {
+  document.getElementById('settingsPanel').classList.toggle('active');
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenuOverlay').classList.toggle('active');
+}
+
+function toggleSection(header) {
+  const optionsDiv = header.nextElementSibling;
+  header.classList.toggle('collapsed');
+  optionsDiv.classList.toggle('hidden');
+}
+
+const loadingScreen = document.getElementById('loadingScreen');
+const loadingPercentage = document.getElementById('loadingPercentage');
+const loadingBar = document.getElementById('loadingBar');
+
+function animateLoading(duration) {
+    let start = 0;
+    const end = 100;
+    const increment = end / (duration / 50);
+
+    const timer = setInterval(() => {
+        start += increment;
+
+        if (start >= end) {
+            start = end;
+            clearInterval(timer);
+            loadingPercentage.textContent = '100%';
+            loadingBar.style.width = '100%';
+            setTimeout(() => { 
+                loadingScreen.classList.add('loaded'); 
+            }, 300);
+        }
+
+        loadingPercentage.textContent = `${Math.floor(start)}%`;
+        loadingBar.style.width = `${Math.floor(start)}%`;
+    }, 50);
+}
+
+window.addEventListener('load', () => {
+    animateLoading(600);
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+
+    const savedLang = localStorage.getItem('language') || 'ar';
+    setLanguage(savedLang);
+
+    const savedColor = localStorage.getItem('pageColor') || 'purple';
+    setColor(savedColor);
+});
+
+// Slider Functions
+function slideCamera(direction) {
+  const slider = document.getElementById('cameraSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slideFireAlarm(direction) {
+  const slider = document.getElementById('fireAlarmSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slidePowerControl(direction) {
+  const slider = document.getElementById('powerControlSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slideControlDevices(direction) {
+  const slider = document.getElementById('controlDevicesSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slideUPS(direction) {
+  const slider = document.getElementById('upsSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slideSwitchGear(direction) {
+  const slider = document.getElementById('switchGearSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slidePLC(direction) {
+  const slider = document.getElementById('plcSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slideElevators(direction) {
+  const slider = document.getElementById('elevatorsSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+function slideNaturesta(direction) {
+  const slider = document.getElementById('naturestaSlider');
+  slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+// Image Overlay Functions
+let currentImages = [];
+let currentIndex = 0;
+
+function openImage(card) {
+  const section = card.closest('.projects-section');
+  const cards = section.querySelectorAll('.project-card');
+  currentImages = Array.from(cards).map(c => c.querySelector('img').src);
+  currentIndex = Array.from(cards).indexOf(card);
+
+  const overlay = document.getElementById('imageOverlay');
+  const enlargedImg = document.getElementById('enlargedImage');
+  enlargedImg.src = card.querySelector('img').src;
+  overlay.classList.add('active');
+}
+
+function closeImage(event) {
+  if (event.target.classList.contains('image-overlay') || event.target.classList.contains('close-btn')) {
+    document.getElementById('imageOverlay').classList.remove('active');
+  }
+}
+
+function navigateImage(direction, event) {
+  event.stopPropagation();
+  currentIndex += direction;
+  if (currentIndex < 0) currentIndex = currentImages.length - 1;
+  if (currentIndex >= currentImages.length) currentIndex = 0;
+  document.getElementById('enlargedImage').src = currentImages[currentIndex];
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+  const overlay = document.getElementById('imageOverlay');
+  if (overlay.classList.contains('active')) {
+    if (e.key === 'Escape') {
+      overlay.classList.remove('active');
+    } else if (e.key === 'ArrowLeft') {
+      navigateImage(-1, e);
+    } else if (e.key === 'ArrowRight') {
+      navigateImage(1, e);
+    }
+  }
+});
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".hero-slide");
+let heroSliderInterval;
+
+function goToSlide(index) {
+  const prevSlide = currentSlide;
+  currentSlide = index;
+  
+  if (currentSlide >= slides.length) currentSlide = 0;
+  if (currentSlide < 0) currentSlide = slides.length - 1;
+  
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active", "exit-left");
+    if (i === prevSlide) {
+      slide.classList.add("exit-left");
+    }
+  });
+  
+  setTimeout(() => {
+    slides[currentSlide].classList.add("active");
+  }, 50);
+}
+
+function nextSlide() {
+  goToSlide(currentSlide + 1);
+}
+
+function startHeroSlider() {
+  heroSliderInterval = setInterval(() => {
+    nextSlide();
+  }, 4000);
+}
+
+function stopHeroSlider() {
+  if (heroSliderInterval) {
+    clearInterval(heroSliderInterval);
+  }
+}
+
+const heroSlider = document.getElementById("heroSlider");
+if (heroSlider) {
+  startHeroSlider();
+  heroSlider.addEventListener("mouseenter", stopHeroSlider);
+  heroSlider.addEventListener("mouseleave", startHeroSlider);
+}
+
+</script>
+
+</body>
+</html>

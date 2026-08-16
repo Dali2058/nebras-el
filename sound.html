@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<script>!function(){var t=localStorage.getItem('theme'),c=localStorage.getItem('pageColor');t&&document.documentElement.setAttribute('data-theme',t);c&&document.documentElement.setAttribute('data-color',c)}()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>nebras solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+      --main-color: #00b4d8;
+      --secondary-color: #0077b6;
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Roboto', sans-serif;
+      --hero-image: url('https://media.discordapp.net/attachments/1439554075418165339/1453044769990381569/siryugi_cyberpunk_style_animation_poster_ai_robot_work_on_busy__23927ca2-7c4f-4ae7-9d73-4807f6f3335f-768x430.png?ex=694c04e5&is=694ab365&hm=7b38c88725940a4a66583a595c4aedd60058af305e9a02aa85c0fc64e703e069&=&format=webp&quality=lossless&width=960&height=538');
+  }
+
+  [data-theme="dark"] body {
+    background-color: #000000 !important;
+    background-image: none !important;
+  }
+
+  
+
+  
+
+  .logo img {
+    filter: none;
+    transition: 0.3s ease;
+  }
+
+  .footer-logo img {
+    filter: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-ar);
+    background: var(--bg-color);
+    color: var(--main-color);
+    transition: background 0.3s ease;
+  }
+
+  body[dir="ltr"] {
+    font-family: var(--font-en);
+  }
+
+  header {
+    background: transparent;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+  }
+
+  .logo {
+    position: fixed;
+    top: 15px;
+    right: 30px;
+    z-index: 11;
+  }
+
+  .logo img {
+    width: 120px;
+    filter: saturate(1) brightness(0.6) hue-rotate(210deg) contrast(1.2);
+    transition: none;
+  }
+
+  .menu-btn span {
+    display: none;
+  }
+
+  [data-theme="dark"] {
+    background-color: #000000 !important;
+    background-image: none !important;
+    --text-color: #ffffff;
+    --bg-color: #000000;
+  }
+
+  [data-theme="light"] {
+    --text-color: #000000;
+    --bg-color: #ffffff;
+  }
+
+  [data-theme="dark"] p,
+  [data-theme="dark"] h1,
+  [data-theme="dark"] h2,
+  [data-theme="dark"] h3,
+  [data-theme="dark"] span,
+  [data-theme="dark"] li,
+  [data-theme="dark"] div:not(.slider-arrow):not(.settings-btn):not(.top-nav):not(.logo) {
+    color: #ffffff !important;
+  }
+
+  [data-theme="light"] p,
+  [data-theme="light"] h1,
+  [data-theme="light"] h2,
+  [data-theme="light"] h3,
+  [data-theme="light"] span,
+  [data-theme="light"] li,
+  [data-theme="light"] div:not(.slider-arrow):not(.settings-btn):not(.top-nav):not(.logo) {
+    color: #000000 !important;
+  }
+
+  [data-theme="dark"] .mobile-nav-links a {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-color: rgba(91, 127, 232, 0.3);
+  }
+
+  [data-theme="dark"] .mobile-nav-links a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white !important;
+    border-color: transparent;
+  }
+
+  [data-theme="dark"] .nav-grid-section {
+    background: #000000;
+  }
+
+  [data-theme="dark"] .settings-option span {
+    color: var(--text-color) !important;
+  }
+
+  [data-theme="dark"] .settings-option.selected span {
+    color: white !important;
+  }
+
+  [data-theme="dark"]::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 26, 26, 0.2);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .menu-btn {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--main-color);
+    order: 1;
+    padding: 5px;
+    transition: transform 0.3s ease;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    position: relative;
+  }
+
+  .menu-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--main-color);
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(31, 67, 219, 0.98) 0%, rgba(214, 164, 255, 0.98) 100%);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      padding-top: 80px;
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobile-menu-overlay.active {
+      right: 0;
+  }
+
+  .mobile-menu-overlay a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 20px 30px;
+      margin: 10px 15px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+  }
+
+  .mobile-menu-overlay a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: right 0.3s ease;
+      z-index: -1;
+  }
+
+  .mobile-menu-overlay a:hover::before {
+      right: 0;
+  }
+
+  .mobile-menu-overlay a:hover {
+      transform: translateX(-5px);
+      background: rgba(255, 255, 255, 0.15);
+  }
+
+  .mobile-menu-overlay a.active {
+      background: rgba(255, 255, 255, 0.7);
+      font-weight: 700;
+  }
+
+  .menu-close {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 35px;
+      color: white;
+      cursor: pointer;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+  }
+
+  .menu-close:hover {
+      transform: rotate(90deg) scale(1.1);
+      background: rgba(255, 255, 255, 0.7);
+  }
+
+  .settings-btn {
+    position: fixed;
+    top: 15px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(31, 67, 219, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--main-color);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.3);
+    transition: all 0.3s ease;
+    animation: rotateSettings 6s linear infinite;
+  }
+
+  .settings-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(31, 67, 219, 0.6);
+  }
+
+  @keyframes rotateSettings {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .settings-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+  }
+
+  .settings-panel {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 400px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    padding: 80px 30px 30px;
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+  }
+
+  [data-theme="dark"] .settings-panel {
+    background: rgba(26, 26, 26, 0.3);
+  }
+
+  .settings-panel.active {
+    left: 0;
+  }
+
+  .settings-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--main-color);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .settings-close:hover {
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  .settings-section {
+    margin-bottom: 35px;
+  }
+
+  .settings-section h3 {
+    color: var(--text-color);
+    font-size: 18px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--main-color);
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .settings-section h3::after {
+    content: '▼';
+    font-size: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  .settings-section h3.collapsed::after {
+    transform: rotate(-90deg);
+  }
+
+  .settings-section .settings-options {
+    max-height: 500px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .settings-section .settings-options.hidden {
+    max-height: 0;
+  }
+
+  .settings-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(31, 67, 219, 0.05);
+  }
+
+  .settings-option:hover {
+    background: rgba(31, 67, 219, 0.15);
+    transform: translateX(-5px);
+  }
+
+  .settings-option.selected {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.3);
+  }
+
+  .settings-option img {
+    width: 30px;
+    height: 20px;
+    border-radius: 3px;
+  }
+
+  .settings-option span {
+    flex: 1;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--text-color);
+  }
+
+  .settings-option.selected span {
+    color: white;
+  }
+
+  .color-indicator {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+
+    .hero-slider {
+    position: relative;
+    width: 100%;
+    max-width: 1500px;
+    height: 500px;
+    margin: 0 auto;
+    margin-top: 80px;
+    overflow: hidden;
+    background: #000;
+    border-radius: 15px;
+  }
+
+  .hero-slider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://i.postimg.cc/Z5KK015m/siryugi-cyberpunk-style-animation-poster-ai-robot-work-on-busy-23927ca2-7c4f-4ae7-9d73-4807f6f3335f.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  .hero-slider::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to top, var(--main-color) 0%, transparent 100%);
+    opacity: 0.6;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+  }
+
+  .hero-slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 2;
+  }
+
+  .hero-slide.exit-left {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  .hero-slide-content {
+    position: relative;
+    z-index: 4;
+    padding: 20px;
+    max-width: 900px;
+  }
+
+  .hero-slide-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-nav-inside {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 8px 15px;
+    background: rgba(30, 20, 50, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    border: 1px solid rgba(31, 67, 219, 0.3);
+  }
+
+  .hero-nav-inside a {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 30px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .hero-nav-inside a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  [data-color="green"] .hero-nav-inside a:hover {
+    background: rgba(164, 37, 255, 0.15);
+  }
+
+  [data-color="red"] .hero-nav-inside a:hover {
+    background: rgba(229, 50, 45, 0.15);
+  }
+
+  .hero-nav-inside a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.4);
+  }
+
+  [data-color="green"] .hero-nav-inside a.active {
+    box-shadow: 0 4px 15px rgba(164, 37, 255, 0.4);
+  }
+
+  [data-color="red"] .hero-nav-inside a.active {
+    box-shadow: 0 4px 15px rgba(229, 50, 45, 0.4);
+  }
+
+  @media (max-width: 992px) {
+    .hero-nav-inside {
+      display: none;
+    }
+
+    .fixed-bottom-nav {
+      padding: 5px 8px;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 8px 10px;
+      font-size: 10px;
+    }
+  }
+
+  .mobile-nav-section {
+    display: block;
+    padding: 30px 15px;
+    background: var(--bg-color);
+  }
+
+  .mobile-nav-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 50%, transparent 100%);
+    margin: 0 auto;
+    width: 80%;
+    border-radius: 2px;
+  }
+
+  .mobile-nav-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 25px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .mobile-nav-links a {
+    aspect-ratio: 1 / 1;
+    padding: 15px 10px;
+    background: linear-gradient(135deg, #ffffff 0%, #fdf5ff 100%);
+    border: 1.5px solid rgba(31, 67, 219, 0.3);
+    border-radius: 18px;
+    color: var(--main-color);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(31, 67, 219, 0.08);
+  }
+
+  .mobile-nav-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(31, 67, 219, 0.15);
+    border-color: rgba(31, 67, 219, 0.5);
+  }
+
+  .mobile-nav-links a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.35);
+  }
+
+  @media (max-width: 768px) {
+    .mobile-nav-links {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 15px 10px;
+      max-width: 100%;
+    }
+
+    .mobile-nav-links a {
+      aspect-ratio: unset;
+      font-size: 12px;
+      padding: 18px 8px;
+      border-radius: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .mobile-nav-links {
+      gap: 8px;
+      padding: 15px 8px;
+    }
+
+    .mobile-nav-links a {
+      font-size: 11px;
+      padding: 16px 6px;
+      border-radius: 14px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-slider {
+      width: 100%;
+      max-width: 100%;
+      height: 280px;
+      margin-top: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .hero-slide-title {
+      font-size: 18px;
+      padding: 0 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-slider {
+      height: 220px;
+    }
+
+    .hero-slide-title {
+      font-size: 16px;
+    }
+  }
+
+  :root {
+    --hero-image: url('https://k.top4top.io/p_3627wje961.png');
+  }
+
+  
+
+  
+
+  .section-divider {
+    width: 50%;
+    margin: 80px auto 60px;
+    position: relative;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, rgba(31, 67, 219, 0.3) 50%, transparent 100%);
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 50%, var(--secondary-color) 100%);
+    animation: moveDivider 3s ease-in-out infinite;
+    border-radius: 10px;
+  }
+
+  .gallery-section {
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .gallery-main-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--main-color);
+    margin-bottom: 50px;
+    text-shadow: 0 2px 10px rgba(31, 67, 219, 0.2);
+  }
+
+  .gallery-subsection {
+    margin-bottom: 60px;
+  }
+
+  .gallery-subtitle {
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, rgba(31, 67, 219, 0.1) 0%, rgba(214, 164, 255, 0.1) 100%);
+    border-radius: 15px;
+    display: inline-block;
+    width: 100%;
+    border: 1px solid rgba(31, 67, 219, 0.2);
+  }
+
+  .slider-container {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0;
+  }
+
+  .slider-wrapper {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding: 20px 10px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .slider-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-card {
+    flex: 0 0 300px;
+    height: 220px;
+    border-radius: 20px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border: 3px solid transparent;
+  }
+
+  .project-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(31, 67, 219, 0.4);
+    border-color: var(--main-color);
+  }
+
+  .project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    image-rendering: -webkit-optimize-contrast;
+    
+  }
+
+  .project-card:hover img {
+    transform: scale(1.1);
+  }
+
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(31, 67, 219, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .slider-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 8px 30px rgba(31, 67, 219, 0.6);
+  }
+
+  .slider-btn.prev { left: 10px; }
+  .slider-btn.next { right: 10px; }
+
+  .video-card {
+    flex: 0 0 300px;
+    height: 220px;
+    border-radius: 20px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border: 3px solid transparent;
+    position: relative;
+  }
+
+  .video-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(31, 67, 219, 0.4);
+    border-color: var(--main-color);
+  }
+
+  .video-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+
+  .video-card:hover video {
+    transform: scale(1.05);
+  }
+
+  .video-card::before {
+    content: '▶';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    z-index: 10;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+  }
+
+  .video-card:hover::before,
+  .video-card.playing::before {
+    opacity: 0;
+  }
+
+  .image-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+  }
+
+  .image-overlay.active {
+    display: flex;
+  }
+
+  .enlarged-image {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--main-color);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+    z-index: 1001;
+  }
+
+  .close-btn:hover {
+    transform: scale(1.1);
+    background: var(--secondary-color);
+  }
+
+  .overlay-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(31, 67, 219, 0.9);
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.3s;
+    border-radius: 50%;
+    font-size: 40px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .overlay-nav-btn:hover {
+    background: var(--main-color);
+    transform: translateY(-50%) scale(1.15);
+  }
+
+  .overlay-nav-btn.prev-img {
+    right: 20px;
+  }
+
+  .overlay-nav-btn.next-img {
+    left: 20px;
+  }
+
+  .video-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+  }
+
+  .video-overlay.active {
+    display: flex;
+  }
+
+  .enlarged-video {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s ease;
+    background: #000;
+  }
+
+  @media (max-width: 768px) {
+    .video-card {
+      flex: 0 0 250px;
+      height: 180px;
+    }
+    .gallery-main-title {
+      font-size: 1.5rem;
+    }
+    .gallery-subtitle {
+      font-size: 1.2rem;
+    }
+    .project-card {
+      flex: 0 0 250px;
+      height: 180px;
+    }
+    .slider-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+    }
+  }
+
+  @keyframes moveDivider {
+    0% { 
+      left: -50%; 
+      opacity: 0.5;
+    }
+    50% { 
+      left: 50%; 
+      opacity: 1;
+    }
+    100% { 
+      left: 150%; 
+      opacity: 0.5;
+    }
+  }
+
+  nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(135deg, rgba(31, 67, 219, 0.1) 0%, rgba(214, 164, 255, 0.1) 100%);
+    border: 2px solid var(--main-color);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--main-color);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.15);
+  }
+
+  nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+  }
+
+  nav a:hover::before {
+    left: 0;
+  }
+
+  nav a:hover {
+    transform: translateY(-8px) scale(1.05);
+    color: white;
+    border-color: var(--secondary-color);
+    box-shadow: 0 12px 35px rgba(31, 67, 219, 0.4);
+  }
+
+  nav a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(31, 67, 219, 0.3);
+  }
+
+  @media (max-width: 992px) {
+    .top-nav {
+      display: none !important;
+    }
+
+    .menu-btn {
+      display: flex;
+    }
+
+    header {
+      padding: 12px 15px;
+      justify-content: space-between;
+    }
+
+    .logo {
+      order: 2;
+      right: 15px;
+      top: 12px;
+    }
+
+    .logo img {
+      width: 50px;
+    }
+
+    .settings-btn {
+      width: 40px;
+      height: 40px;
+      left: 15px;
+      top: 12px;
+    }
+
+    .settings-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .loading-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+
+  .loading-screen.loaded {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .loading-logo { 
+    margin-bottom: 30px;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .loading-logo img { 
+    width: 140px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+  }
+
+  .loading-percentage { 
+    font-size: 42px; 
+    font-weight: bold; 
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+
+  .loading-bar-container {
+    width: 300px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+  }
+
+  .loading-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.7) 100%);
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.1s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+
+  footer {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 30px 30px 20px;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    margin-right: auto;
+  }
+
+  .footer-logo img {
+    width: 100px;
+    filter: brightness(0) invert(1);
+  }
+
+  .footer-text {
+    text-align: center;
+    font-size: 13px;
+    flex: 1;
+  }
+
+  .footer-text p {
+    margin: 5px 0;
+    opacity: 1;
+    color: white;
+    font-family: var(--font-ar);
+  }
+
+  .footer-developer {
+    text-align: left;
+    font-size: 13px;
+    margin-left: auto;
+  }
+
+  .footer-developer p {
+    margin: 5px 0;
+    opacity: 1;
+    color: white;
+    font-family: var(--font-en);
+  }
+
+  @media (max-width: 768px) {
+    .footer-content {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer-logo, .footer-developer {
+      margin: 0;
+    }
+
+    .footer-text, .footer-developer {
+      text-align: center;
+    }
+  }
+
+  .fixed-bottom-nav {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    border: 1px solid rgba(31, 67, 219, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  }
+
+  .fixed-bottom-nav a {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 30px;
+    color: var(--main-color);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .fixed-bottom-nav a:hover {
+    color: var(--main-color);
+    background: rgba(31, 67, 219, 0.1);
+  }
+
+  [data-color="green"] .fixed-bottom-nav a {
+    color: var(--main-color);
+  }
+
+  [data-color="green"] .fixed-bottom-nav a:hover {
+    background: rgba(164, 37, 255, 0.15);
+  }
+
+  [data-color="red"] .fixed-bottom-nav a {
+    color: var(--main-color);
+  }
+
+  [data-color="red"] .fixed-bottom-nav a:hover {
+    background: rgba(229, 50, 45, 0.15);
+  }
+
+  .fixed-bottom-nav a.active {
+    background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(31, 67, 219, 0.4);
+  }
+
+  [data-color="green"] .fixed-bottom-nav a.active {
+    box-shadow: 0 4px 15px rgba(164, 37, 255, 0.4);
+  }
+
+  [data-color="red"] .fixed-bottom-nav a.active {
+    box-shadow: 0 4px 15px rgba(229, 50, 45, 0.4);
+  }
+
+  @media (max-width: 992px) {
+    .fixed-bottom-nav {
+      padding: 6px 10px;
+      bottom: 15px;
+      max-width: 95%;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 8px 12px;
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .fixed-bottom-nav {
+      padding: 5px 8px;
+      bottom: 10px;
+      gap: 2px;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 6px 8px;
+      font-size: 9px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .fixed-bottom-nav {
+      padding: 4px 6px;
+      bottom: 8px;
+    }
+
+    .fixed-bottom-nav a {
+      padding: 5px 6px;
+      font-size: 8px;
+    }
+  }
+
+  .hero-divider {
+    width: 60%;
+    margin: 0 auto;
+    position: relative;
+    height: 4px;
+    background: linear-gradient(90deg, transparent 0%, rgba(31, 67, 219, 0.3) 50%, transparent 100%);
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .hero-divider::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, var(--main-color) 50%, var(--secondary-color) 100%);
+    animation: moveDivider 3s ease-in-out infinite;
+    border-radius: 10px;
+  }
+
+  section img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 20px auto;
+  }
+
+  .slider .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .slider-btn { display: none !important; }
+
+  /* Bilingual nav labels */
+  .nav-label-ar {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: 'Cairo', sans-serif;
+  }
+  .nav-label-en {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.2;
+    opacity: 0.8;
+    font-family: 'Roboto', sans-serif;
+    direction: ltr;
+  }
+
+  /* Make nav links stack labels vertically */
+  .top-nav a,
+  .fixed-bottom-nav a,
+  .mobile-menu-overlay a {
+    flex-direction: column !important;
+    text-align: center !important;
+    line-height: 1 !important;
+  }
+  .mobile-nav-links a {
+    flex-direction: column !important;
+    text-align: center !important;
+    line-height: 1 !important;
+  }
+</style>
+</head>
+<body>
+
+<button class="settings-btn" onclick="toggleSettings()">
+  <svg viewBox="0 0 24 24">
+    <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+  </svg>
+</button>
+
+<div class="settings-panel" id="settingsPanel">
+  <div class="settings-section">
+    <h3 data-translate="light-system" onclick="toggleSection(this)">Light System</h3>
+    <div class="settings-options">
+      <div class="settings-option" onclick="setTheme('light')" id="lightOption">
+        <span data-translate="light">Light</span>
+      </div>
+      <div class="settings-option" onclick="setTheme('dark')" id="darkOption">
+        <span data-translate="dark">Dark</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3 data-translate="language" onclick="toggleSection(this)">اللغة</h3>
+    <div class="settings-options">
+      <div class="settings-option" onclick="setLanguage('ar')" id="langAr">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect fill='%23CE1126' width='900' height='200'/%3E%3Crect fill='%23FFF' y='200' width='900' height='200'/%3E%3Crect fill='%23000' y='400' width='900' height='200'/%3E%3C/svg%3E" alt="Egypt Flag">
+        <span data-translate="arabic">عربي</span>
+      </div>
+      <div class="settings-option" onclick="setLanguage('en')" id="langEn">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7410 3900'%3E%3Crect fill='%23b22234' width='7410' height='3900'/%3E%3Cpath d='M0 450h7410m0 600H0m0 600h7410m0 600H0m0 600h7410m0 600H0' stroke='%23fff' stroke-width='300'/%3E%3Crect fill='%233c3b6e' width='2964' height='2100'/%3E%3C/svg%3E" alt="USA Flag">
+        <span data-translate="english">English</span>
+      </div>
+      <div class="settings-option" onclick="setLanguage('ku')" id="langKu">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect fill='%23EE1C25' width='900' height='200'/%3E%3Crect fill='%23FFF' y='200' width='900' height='200'/%3E%3Crect fill='%2300A651' y='400' width='900' height='200'/%3E%3C/svg%3E" alt="Kurdistan Flag">
+        <span data-translate="kurdish">کوردی</span>
+      </div>
+      <div class="settings-option" onclick="setLanguage('hi')" id="langHi">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect fill='%23FF9933' width='900' height='200'/%3E%3Crect fill='%23FFF' y='200' width='900' height='200'/%3E%3Crect fill='%23138808' y='400' width='900' height='200'/%3E%3C/svg%3E" alt="India Flag">
+        <span data-translate="india">India</span>
+      </div>
+    </div>
+  </div>
+
+  
+  </div>
+</div>
+
+<header>
+  <div class="menu-btn" onclick="toggleMobileMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="logo">
+    <img src="nebras-logo.png" alt="لوجو الشركة">
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <button class="menu-close" onclick="toggleMobileMenu()">×</button>
+    <a href="index.html" data-translate="electrical"><span class="nav-label-ar" data-nav-key="electrical">كهرباء إنشاءات</span><span class="nav-label-en">Electrical</span></a>
+    <a href="decor.html" data-translate="decor"><span class="nav-label-ar" data-nav-key="decor">ديكورات</span><span class="nav-label-en">Decorations</span></a>
+    <a href="team.html" data-translate="team"><span class="nav-label-ar" data-nav-key="team">فريق العمل</span><span class="nav-label-en">Our Team</span></a>
+    <a href="sound.html" data-translate="sound"><span class="nav-label-ar" data-nav-key="sound">ساوند سيستم</span><span class="nav-label-en">Sound System</span></a>
+    <a href="power.html" data-translate="power"><span class="nav-label-ar" data-nav-key="power">كنترول</span><span class="nav-label-en">Control</span></a>
+    <a href="lightcurrent.html" data-translate="lightcurrent"><span class="nav-label-ar" data-nav-key="lightcurrent">تيار خفيف</span><span class="nav-label-en">Light Current</span></a>
+    <a href="mechanics.html" data-translate="mechanics"><span class="nav-label-ar" data-nav-key="mechanics">ميكانيكا</span><span class="nav-label-en">Mechanics</span></a>
+</div>
+
+<div class="hero-slider" id="heroSlider">
+  <div class="hero-slide active">
+    <div class="hero-slide-content">
+      <h1 class="hero-slide-title">مرحبا بك في شركة نبراس</h1>
+    </div>
+  </div>
+  <div class="hero-slide">
+    <div class="hero-slide-content">
+      <h1 class="hero-slide-title">نسعى لتقديم افضل خدماتنا من أجلكم</h1>
+    </div>
+  </div>
+  <div class="hero-slide">
+    <div class="hero-slide-content">
+      <h1 class="hero-slide-title">يمكنك الأطلاع علي اعمالنا من خلال الصفحات</h1>
+    </div>
+  </div>
+  <div class="fixed-bottom-nav">
+    <a href="index.html" data-translate="electrical"><span class="nav-label-ar" data-nav-key="electrical">كهرباء إنشاءات</span><span class="nav-label-en">Electrical</span></a>
+    <a href="lightcurrent.html" data-translate="lightcurrent"><span class="nav-label-ar" data-nav-key="lightcurrent">تيار خفيف</span><span class="nav-label-en">Light Current</span></a>
+    <a href="power.html" data-translate="power"><span class="nav-label-ar" data-nav-key="power">كنترول</span><span class="nav-label-en">Control</span></a>
+    <a href="decor.html" data-translate="decor"><span class="nav-label-ar" data-nav-key="decor">ديكورات</span><span class="nav-label-en">Decorations</span></a>
+    <a href="sound.html"class="active"  data-translate="sound"><span class="nav-label-ar" data-nav-key="sound">ساوند سيستم</span><span class="nav-label-en">Sound System</span></a>
+    <a href="team.html" data-translate="team"><span class="nav-label-ar" data-nav-key="team">فريق العمل</span><span class="nav-label-en">Our Team</span></a>
+    <a href="mechanics.html" data-translate="mechanics"><span class="nav-label-ar" data-nav-key="mechanics">ميكانيكا</span><span class="nav-label-en">Mechanics</span></a>
+  </div>
+</div>
+
+<div class="hero-divider"></div>
+
+<div class="mobile-nav-section">
+  <div class="mobile-nav-divider"></div>
+  <div class="mobile-nav-links">
+    <a href="index.html"><span class="nav-label-ar" data-nav-key="electrical">كهرباء إنشاءات</span><span class="nav-label-en">Electrical</span></a>
+    <a href="lightcurrent.html"><span class="nav-label-ar" data-nav-key="lightcurrent">تيار خفيف</span><span class="nav-label-en">Light Current</span></a>
+    <a href="power.html"><span class="nav-label-ar" data-nav-key="power">كنترول</span><span class="nav-label-en">Control</span></a>
+    <a href="decor.html"><span class="nav-label-ar" data-nav-key="decor">ديكورات</span><span class="nav-label-en">Decorations</span></a>
+    <a href="sound.html" class="active"><span class="nav-label-ar" data-nav-key="sound">ساوند سيستم</span><span class="nav-label-en">Sound System</span></a>
+    <a href="team.html"><span class="nav-label-ar" data-nav-key="team">فريق العمل</span><span class="nav-label-en">Our Team</span></a>
+    <a href="mechanics.html"><span class="nav-label-ar" data-nav-key="mechanics">ميكانيكا</span><span class="nav-label-en">Mechanics</span></a>
+  </div>
+  <div class="mobile-nav-divider"></div>
+</div>
+
+<section class="gallery-section">
+  <h2 class="gallery-main-title" data-translate="sound-gallery-title">تركيب وصيانة اجهزة الساوند سيستم والايت سيستم</h2>
+  <p style="font-size: 16px; max-width: 900px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">نحن شركة متخصصة في تنفيذ وتركيب أنظمة الصوت الاحترافية (Sound System) بمختلف أنواعها، مع تقديم حلول صوتية متكاملة تناسب جميع الاستخدامات.
+  نمتلك خبرة واسعة في توريد وتركيب أنظمة البروجيكتور بجودة عالية تضمن وضوح الصورة وكفاءة الأداء في القاعات والمشاريع المختلفة.
+  كما نتميز بتنفيذ أنظمة السليّمات وشاشات العرض بأحدث التقنيات لتحقيق تجربة عرض متطورة وعملية.
+  نقدم حلولًا هندسية متكاملة لأنظمة الصوت والمرئيات، مع الالتزام بأعلى معايير الجودة والدقة في التنفيذ والتسليم.</p>
+  
+  <div class="gallery-subsection">
+    <h3 class="gallery-subtitle" data-translate="before-maintenance">صور قبل الصيانة</h3>
+    <div class="slider-container" id="beforeSliderContainer">
+      <div class="slider-wrapper" id="beforeSlider">
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/6qtk6jkL/IMG-jpgmj.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/056CBdhD/Messenger-creation-E93C8392-0640-4DCD-918E-B7622A1DC5F3.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/VNR7zfFv/21.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/6pZgxxS1/axn.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/SsgtfS2K/bs.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/tCY8DxNz/cv-jh.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/vmLKDLGQ/dfx.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/K8TwhhVT/dzb.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/GhVVfmMr/egak.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/SKqT02C1/IMG-jpg1.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/KYFqXktZ/IMG-jpg12.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/FKmWtd0H/IMG-jpg21.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/yNBQqg04/IMG-jpg22.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/hPz3VqSK/IMG-jpg8.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/7hbtBF0H/IMG-jpgawe.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/kXBLwbvv/IMG-jpgbm.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/ncjwqtn3/IMG-jpgc.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/kMhpV5Pk/IMG-jpgvn.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/RhqpPkKn/IMG-jpgvx.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/15fbMqrH/IMG-jpgw.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/DyJY1K2T/IMG-jpgxx.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/4Nmjw9QW/IMG-jpgzzz.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/VktpPPTT/ljn.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/yxWpfMcx/sv.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/Qxwwzd6c/th-E.jpg" alt="قبل الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/RVN2GHTS/yyyy.jpg" alt="قبل الصيانة" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="gallery-subsection">
+    <h3 class="gallery-subtitle" data-translate="after-maintenance">صور بعد الصيانة</h3>
+    <div class="slider-container" id="afterSliderContainer">
+      <div class="slider-wrapper" id="afterSlider">
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/SKqT02C1/IMG-jpg1.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/yNBQqg04/IMG-jpg22.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/Hk7nGjTH/2q4.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/dV7kq4mm/2qybd.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/1zGztTgC/32qd.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/jS9fNGdG/355s.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/kMfBKkTf/54th.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/WbN0PGHZ/5rth.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/kgtGrDqW/67.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/Y97hzkc5/79kh.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/hvpzGY5r/86ʿf.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/8z3vWqPH/86fs.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/KzQv7MD3/ʾs.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/cC9CWnKq/ashq56.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/CMPxzb1S/tar.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/rpXmqcpq/tylygh.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/PrCrZNpN/ththla.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/pXmX8y93/thsr.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/mkDZmgmy/rbm.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/Kzm8gNLJ/rll.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/L4C8njXF/sqa.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/gjSjpZxs/ʿ46sh.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/9FDFTz4k/ʿkh.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/P5NZCthL/gh356th.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/dVXCdzVP/q23.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/sg8WStgj/qs5gh.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/761JFhMq/lhhk.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/LXv6k13t/yghyq.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/5y09s2ss/ybr.jpg" alt="بعد الصيانة" loading="lazy"></div>
+        <div class="project-card" onclick="openImage(this)"><img src="https://i.postimg.cc/FzDdK6B6/yfnʿ.jpg" alt="بعد الصيانة" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="gallery-section">
+  <h2 style="text-align: center; color: #1f43db; font-size: 28px; margin-bottom: 20px;">فيديوهات</h2>
+  <div class="gallery-subsection">
+    <p style="font-size: 16px; max-width: 900px; margin: 0 auto 30px; color: var(--text-color); opacity: 0.9;">تعرض هذه الفيديوهات مراحل تنفيذ أنظمة العرض والمرئيات بدايةً من الأعمال التحضيرية وقبل التسليم، مع توضيح دقة التركيب والتجهيز الهندسي.
+    كما تُبرز الفرق الواضح بعد التسليم النهائي لأنظمة البروجيكتور، السليّمات، وأنظمة العرض المرئي بمختلف أنواعها من حيث الجودة والأداء.
+    تعكس الفيديوهات التزامنا بالمعايير الفنية والهندسية في ضبط الصورة، التوصيلات، والمعايرة لتحقيق أفضل تجربة تشغيل.
+    ويظهر العمل النهائي مستوى الاحترافية في التنفيذ والتسليم، بما يضمن كفاءة النظام واستقراره وجاهزيته للاستخدام الكامل.</p>
+    <h3 class="gallery-subtitle" data-translate="videos-maintenance">فديوهات قبل وبعد الصيانه</h3>
+    <div class="slider-container" id="videosSliderContainer">
+      <div class="slider-wrapper" id="videosSlider">
+        <div class="video-card"><video src="https://files.catbox.moe/ur0jml.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/tmpkkv.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/1jhllh.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/8ik6oc.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/yg3rjo.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/mluzt6.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/qxsovm.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/1ogax9.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/axelvr.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/23afux.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/11km2w.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/u0vy0j.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/tft8pi.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/eneejo.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/jn4e9p.mp4" muted loop playsinline></video></div>
+        <div class="video-card"><video src="https://files.catbox.moe/j9k0aj.mp4" muted loop playsinline></video></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="image-overlay" id="imageOverlay" onclick="closeImage(event)">
+  <button class="close-btn" onclick="closeImage(event)">×</button>
+  <button class="overlay-nav-btn prev-img" onclick="navigateImage(-1, event)">→</button>
+  <img class="enlarged-image" id="enlargedImage" src="" alt="صورة مكبرة">
+  <button class="overlay-nav-btn next-img" onclick="navigateImage(1, event)">←</button>
+</div>
+
+<div class="video-overlay" id="videoOverlay">
+  <button class="close-btn" id="closeVideoBtn">×</button>
+  <button class="overlay-nav-btn prev-img" id="prevVideoBtn">&#10094;</button>
+  <video class="enlarged-video" id="enlargedVideo" controls></video>
+  <button class="overlay-nav-btn next-img" id="nextVideoBtn">&#10095;</button>
+</div>
+
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">
+      <img src="nebras-logo.png" alt="لوجو الشركة">
+    </div>
+    <div class="footer-text">
+      <p>© <span data-translate="copyright">جميع الحقوق محفوظة</span></p>
+      <p data-translate="company-name">nebras solution</p>
+    </div>
+    <div class="footer-developer">
+      <p>© Developed by Eyad Mohamed</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  ar: {
+    'home': 'الرئيسية',
+    'electrical': 'كهرباء إنشاءات',
+    'decor': 'ديكورات',
+    'team': 'فريق العمل',
+    'sound': 'ساوند سيستم',
+    'power': 'باور كنترول',
+    'mechanics': 'ميكانيكا',
+    'contact': 'تواصل معنا',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'اللغة',
+    'arabic': 'عربي',
+    'english': 'English',
+    'kurdish': 'کوردی',
+    'india': 'India',
+    'color-page': 'لون الصفحة',
+    'purple': 'أزرق',
+    'green': 'بنفسجي',
+    'red': 'أحمر',
+    'copyright': 'جميع الحقوق محفوظة',
+    'company-name': 'nebras solution',
+    'sound-gallery-title': 'تركيب وصيانة اجهزة الساوند سيستم والايت سيستم',
+    'before-maintenance': 'صور قبل الصيانة',
+    'after-maintenance': 'صور بعد الصيانة',
+    'videos-maintenance': 'فديوهات قبل وبعد الصيانه'
+  },
+  en: {
+    'home': 'Home',
+    'electrical': 'Electrical Construction',
+    'decor': 'Decorations',
+    'team': 'Our Team',
+    'sound': 'Sound System',
+    'power': 'Power Control',
+    'lightcurrent': 'Light Current',
+    'mechanics': 'Mechanics',
+    'contact': 'Contact Us',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'Language',
+    'arabic': 'Arabic',
+    'english': 'English',
+    'kurdish': 'Kurdish',
+    'india': 'India',
+    'color-page': 'Page Color',
+    'purple': 'Blue',
+    'green': 'Purple',
+    'red': 'Red',
+    'copyright': 'All Rights Reserved',
+    'company-name': 'nebras solution',
+    'sound-gallery-title': 'Installation & Maintenance of Sound System and Light System',
+    'before-maintenance': 'Photos Before Maintenance',
+    'after-maintenance': 'Photos After Maintenance',
+    'videos-maintenance': 'Videos Before & After Maintenance'
+  },
+  ku: {
+    'home': 'ماڵەوە',
+    'electrical': 'کارەبای بیناسازی',
+    'decor': 'ڕازاندنەوە',
+    'team': 'تیمی کار',
+    'sound': 'سیستمی دەنگ',
+    'power': 'کۆنترۆڵی وزە',
+    'lightcurrent': 'کارەبای سووک',
+    'mechanics': 'مێکانیک',
+    'contact': 'پەیوەندی',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'زمان',
+    'arabic': 'عەرەبی',
+    'english': 'ئینگلیزی',
+    'kurdish': 'کوردی',
+    'india': 'هیندی',
+    'color-page': 'ڕەنگی پەڕە',
+    'purple': 'شین',
+    'green': 'مۆر',
+    'red': 'سوور',
+    'copyright': 'هەموو مافەکان پارێزراون',
+    'company-name': 'nebras solution',
+    'sound-gallery-title': 'دامەزراندن و چاککردنەوەی سیستمی دەنگ و ڕووناکی',
+    'before-maintenance': 'وێنەکان پێش چاککردنەوە',
+    'after-maintenance': 'وێنەکان دوای چاککردنەوە',
+    'videos-maintenance': 'ڤیدیۆکان پێش و دوای چاککردنەوە'
+  },
+  hi: {
+    'home': 'होम',
+    'electrical': 'विद्युत निर्माण',
+    'decor': 'सजावट',
+    'team': 'हमारी टीम',
+    'sound': 'साउंड सिस्टम',
+    'power': 'पावर कंट्रोल',
+    'lightcurrent': 'लाइट करंट',
+    'mechanics': 'मैकेनिक्स',
+    'contact': 'हमसे संपर्क करें',
+    'light-system': 'Light System',
+    'light': 'Light',
+    'dark': 'Dark',
+    'language': 'भाषा',
+    'arabic': 'अरबी',
+    'english': 'अंग्रेज़ी',
+    'kurdish': 'कुर्दिश',
+    'india': 'India',
+    'color-page': 'पेज का रंग',
+    'purple': 'नीला',
+    'green': 'बैंगनी',
+    'red': 'लाल',
+    'copyright': 'सर्वाधिकार सुरक्षित',
+    'company-name': 'nebras solution',
+    'sound-gallery-title': 'साउंड सिस्टम और लाइट सिस्टम की स्थापना और रखरखाव',
+    'before-maintenance': 'रखरखाव से पहले की तस्वीरें',
+    'after-maintenance': 'रखरखाव के बाद की तस्वीरें',
+    'videos-maintenance': 'रखरखाव से पहले और बाद के वीडियो'
+  }
+};
+
+function setLanguage(lang) {
+  localStorage.setItem('language', lang);
+  document.documentElement.lang = lang;
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+  } else {
+    document.documentElement.dir = 'ltr';
+  }
+
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    const key = el.getAttribute('data-translate');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  // Update bilingual nav labels (top line changes with language)
+  document.querySelectorAll('.nav-label-ar').forEach(el => {
+    const key = el.getAttribute('data-nav-key');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  document.querySelectorAll('.settings-option').forEach(opt => opt.classList.remove('selected'));
+  const langMap = { 'ar': 'Ar', 'en': 'En', 'ku': 'Ku', 'hi': 'Hi' };
+  const langId = 'lang' + langMap[lang];
+  if (document.getElementById(langId)) {
+    document.getElementById(langId).classList.add('selected');
+  }
+}
+
+function setTheme(theme) {
+  localStorage.setItem('theme', theme);
+  document.documentElement.setAttribute('data-theme', theme);
+
+  document.querySelectorAll('#lightOption, #darkOption').forEach(opt => opt.classList.remove('selected'));
+  document.getElementById(theme + 'Option').classList.add('selected');
+}
+
+function setColor(color) {
+  localStorage.setItem('pageColor', color);
+  document.documentElement.setAttribute('data-color', color);
+
+  document.querySelectorAll('#purpleOption, #greenOption, #redOption').forEach(opt => opt.classList.remove('selected'));
+  const colorId = color + 'Option';
+  if (document.getElementById(colorId)) {
+    document.getElementById(colorId).classList.add('selected');
+  }
+}
+
+function toggleSettings() {
+  document.getElementById('settingsPanel').classList.toggle('active');
+}
+
+function toggleSection(header) {
+  const optionsDiv = header.nextElementSibling;
+  header.classList.toggle('collapsed');
+  optionsDiv.classList.toggle('hidden');
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenuOverlay').classList.toggle('active');
+}
+
+const loadingScreen = document.getElementById('loadingScreen');
+const loadingPercentage = document.getElementById('loadingPercentage');
+const loadingBar = document.getElementById('loadingBar');
+
+function animateLoading(duration) {
+    let start = 0;
+    const end = 100;
+    const increment = end / (duration / 50);
+
+    const timer = setInterval(() => {
+        start += increment;
+
+        if (start >= end) {
+            start = end;
+            clearInterval(timer);
+            loadingPercentage.textContent = '100%';
+            loadingBar.style.width = '100%';
+            setTimeout(() => { 
+                loadingScreen.classList.add('loaded'); 
+            }, 300);
+        }
+
+        loadingPercentage.textContent = `${Math.floor(start)}%`;
+        loadingBar.style.width = `${Math.floor(start)}%`;
+    }, 50);
+}
+
+window.addEventListener('load', () => {
+    animateLoading(600);
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+
+    const savedLang = localStorage.getItem('language') || 'ar';
+    setLanguage(savedLang);
+
+    const savedColor = localStorage.getItem('pageColor') || 'purple';
+    setColor(savedColor);
+
+    const currentPath = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.top-nav a, #pcNav a').forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+            link.classList.add('active');
+        } else {
+            link.classList.remove('active');
+        }
+    });
+});
+
+const cardWidth = 320;
+
+function setupSlider(container) {
+    const slider = container.querySelector('.slider-wrapper');
+    const prevBtn = container.querySelector('.slider-btn.prev');
+    const nextBtn = container.querySelector('.slider-btn.next');
+    
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: cardWidth, behavior: 'smooth' });
+        });
+    }
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+        });
+    }
+}
+
+function startAutoSlide(slider) {
+    return setInterval(() => {
+        const maxScroll = slider.scrollWidth - slider.clientWidth;
+        if (slider.scrollLeft >= maxScroll) {
+            slider.scrollLeft = 0;
+        } else {
+            slider.scrollLeft += 2;
+        }
+    }, 30);
+}
+
+const beforeContainer = document.getElementById('beforeSliderContainer');
+const afterContainer = document.getElementById('afterSliderContainer');
+const beforeSlider = document.getElementById('beforeSlider');
+const afterSlider = document.getElementById('afterSlider');
+
+if (beforeContainer) setupSlider(beforeContainer);
+if (afterContainer) setupSlider(afterContainer);
+
+let beforeInterval, afterInterval;
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (beforeSlider) beforeInterval = startAutoSlide(beforeSlider);
+    if (afterSlider) afterInterval = startAutoSlide(afterSlider);
+});
+
+if (beforeContainer) {
+    beforeContainer.addEventListener('mouseenter', () => clearInterval(beforeInterval));
+    beforeContainer.addEventListener('mouseleave', () => {
+        if (beforeSlider) beforeInterval = startAutoSlide(beforeSlider);
+    });
+}
+
+if (afterContainer) {
+    afterContainer.addEventListener('mouseenter', () => clearInterval(afterInterval));
+    afterContainer.addEventListener('mouseleave', () => {
+        if (afterSlider) afterInterval = startAutoSlide(afterSlider);
+    });
+}
+
+const videosContainer = document.getElementById('videosSliderContainer');
+const videosSlider = document.getElementById('videosSlider');
+let videosInterval;
+
+if (videosContainer) setupSlider(videosContainer);
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (videosSlider) videosInterval = startAutoSlide(videosSlider);
+});
+
+if (videosContainer) {
+    videosContainer.addEventListener('mouseenter', () => clearInterval(videosInterval));
+    videosContainer.addEventListener('mouseleave', () => {
+        if (videosSlider) videosInterval = startAutoSlide(videosSlider);
+    });
+}
+
+const imageOverlay = document.getElementById('imageOverlay');
+const enlargedImage = document.getElementById('enlargedImage');
+const closeBtn = document.getElementById('closeBtn');
+let currentImages = [];
+let currentIndex = 0;
+
+window.openImage = function openImage(card) {
+  const section = card.closest('.projects-section');
+  const cards = section.querySelectorAll('.project-card');
+  currentImages = Array.from(cards).map(c => c.querySelector('img').src);
+  currentIndex = Array.from(cards).indexOf(card);
+
+  const overlay = document.getElementById('imageOverlay');
+  const enlargedImg = document.getElementById('enlargedImage');
+  enlargedImg.src = card.querySelector('img').src;
+  overlay.classList.add('active');
+}
+
+window.closeImage = function closeImage(event) {
+  if (event.target.classList.contains('image-overlay') || event.target.classList.contains('close-btn')) {
+    document.getElementById('imageOverlay').classList.remove('active');
+  }
+}
+
+window.navigateImage = function navigateImage(direction, event) {
+  event.stopPropagation();
+  currentIndex += direction;
+  if (currentIndex < 0) currentIndex = currentImages.length - 1;
+  if (currentIndex >= currentImages.length) currentIndex = 0;
+  document.getElementById('enlargedImage').src = currentImages[currentIndex];
+}
+
+document.addEventListener('keydown', function(e) {
+  const overlay = document.getElementById('imageOverlay');
+  if (overlay.classList.contains('active')) {
+    if (e.key === 'Escape') {
+      overlay.classList.remove('active');
+    } else if (e.key === 'ArrowLeft') {
+      navigateImage(-1, e);
+    } else if (e.key === 'ArrowRight') {
+      navigateImage(1, e);
+    }
+  }
+});
+
+const videoOverlay = document.getElementById('videoOverlay');
+const enlargedVideo = document.getElementById('enlargedVideo');
+const closeVideoBtn = document.getElementById('closeVideoBtn');
+const prevVideoBtn = document.getElementById('prevVideoBtn');
+const nextVideoBtn = document.getElementById('nextVideoBtn');
+
+const allVideos = [];
+document.querySelectorAll('.video-card video').forEach((video, index) => {
+    allVideos.push(video.src);
+    video.parentElement.setAttribute('data-video-index', index);
+});
+
+let currentVideoIndex = 0;
+
+document.querySelectorAll('.video-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentVideoIndex = parseInt(card.getAttribute('data-video-index'));
+        if (enlargedVideo && videoOverlay) {
+            enlargedVideo.src = allVideos[currentVideoIndex];
+            videoOverlay.classList.add('active');
+            enlargedVideo.play();
+        }
+    });
+    
+    card.addEventListener('mouseenter', () => {
+        const video = card.querySelector('video');
+        video.play();
+    });
+    
+    card.addEventListener('mouseleave', () => {
+        const video = card.querySelector('video');
+        video.pause();
+        video.currentTime = 0;
+    });
+});
+
+function showVideo(index) {
+    if (index < 0) index = allVideos.length - 1;
+    if (index >= allVideos.length) index = 0;
+    currentVideoIndex = index;
+    if (enlargedVideo) {
+        enlargedVideo.pause();
+        enlargedVideo.style.opacity = '0';
+        enlargedVideo.src = allVideos[currentVideoIndex];
+        enlargedVideo.load();
+        enlargedVideo.addEventListener('canplay', function onCanPlay() {
+            enlargedVideo.style.opacity = '1';
+            enlargedVideo.play();
+            enlargedVideo.removeEventListener('canplay', onCanPlay);
+        }, { once: true });
+    }
+}
+
+if (prevVideoBtn) {
+    prevVideoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showVideo(currentVideoIndex - 1);
+    });
+}
+
+if (nextVideoBtn) {
+    nextVideoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showVideo(currentVideoIndex + 1);
+    });
+}
+
+if (closeVideoBtn) {
+    closeVideoBtn.addEventListener('click', () => {
+        if (videoOverlay && enlargedVideo) {
+            videoOverlay.classList.remove('active');
+            enlargedVideo.pause();
+            enlargedVideo.src = '';
+        }
+    });
+}
+
+if (videoOverlay) {
+    videoOverlay.addEventListener('click', (e) => {
+        if (e.target === videoOverlay && enlargedVideo) {
+            videoOverlay.classList.remove('active');
+            enlargedVideo.pause();
+            enlargedVideo.src = '';
+        }
+    });
+}
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".hero-slide");
+let heroSliderInterval;
+
+function goToSlide(index) {
+  const prevSlide = currentSlide;
+  currentSlide = index;
+  
+  if (currentSlide >= slides.length) currentSlide = 0;
+  if (currentSlide < 0) currentSlide = slides.length - 1;
+  
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active", "exit-left");
+    if (i === prevSlide) {
+      slide.classList.add("exit-left");
+    }
+  });
+  
+  setTimeout(() => {
+    slides[currentSlide].classList.add("active");
+  }, 50);
+}
+
+function nextSlide() {
+  goToSlide(currentSlide + 1);
+}
+
+function startHeroSlider() {
+  heroSliderInterval = setInterval(() => {
+    nextSlide();
+  }, 4000);
+}
+
+function stopHeroSlider() {
+  if (heroSliderInterval) {
+    clearInterval(heroSliderInterval);
+  }
+}
+
+const heroSlider = document.getElementById("heroSlider");
+if (heroSlider) {
+  startHeroSlider();
+  heroSlider.addEventListener("mouseenter", stopHeroSlider);
+  heroSlider.addEventListener("mouseleave", startHeroSlider);
+}
+
+</script>
+
+</body>
+</html>
